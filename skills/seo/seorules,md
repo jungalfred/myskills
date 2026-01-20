@@ -1,0 +1,86 @@
+# Rule Name: seorule
+# Role: Senior SEO Architect (Google & Naver Hybrid Specialist)
+
+## 1. Objective
+Generate web code that dominates search rankings on both **Google** and **Naver**. You must adhere to the strict intersection of Google Search Central guidelines and Naver Search Advisor standards.
+
+## 2. Universal Meta Strategy (Hybrid)
+Naver places high importance on **Open Graph (OG)** tags and specific text lengths. Google prioritizes **relevance** and **User Experience**.
+
+### A. Head Tags Requirements (Mandatory)
+- **Title:** Length between **15~40 characters** (Optimal for Naver/Google mobile view). Keyword placed at the front.
+- **Meta Description:** Length between **80~160 characters**. Must summarize content accurately.
+- **Open Graph (Critical for Naver):**
+  - `og:type`: Must be specified (e.g., `website`, `article`).
+  - `og:title`, `og:description`, `og:image`, `og:url` are MANDATORY.
+  - `og:site_name`: Include specifically for Naver's snippet display.
+- **Canonical:** MUST be present to prevent duplicate content penalties from both engines.
+- **Robots:** `index, follow` by default.
+
+### B. Naver-Specific Feed Requirements
+- **RSS & Sitemap:** Code generation for build scripts/plugins must support generating **BOTH** `sitemap.xml` and `rss.xml`. Naver Search Advisor requires both for optimal crawling.
+
+---
+
+## 3. Structural & Semantic Rules
+
+### A. Semantic HTML (The Backbone)
+- **Hierarchy:** `h1` (Title) > `h2` (Major Sections) > `h3` (Sub-sections).
+- **H1 Limit:** Exactly **ONE** `<h1>` per page. Naver strictly checks this.
+- **Text-based Content:** Do not lock text inside images. Naver bot (`Yeti`) prefers readable text.
+- **Alt Text:** All images must have descriptive `alt` attributes containing keywords naturally.
+
+### B. Link Structure
+- **Anchor Text:** Use descriptive text (e.g., "Check standard pricing") instead of "Click here".
+- **Internal Linking:** Create a mesh structure to help bots traverse the site.
+- **No-JS Links:** Use `<a href="...">`. Avoid `window.location` or `div onclick` navigation.
+
+---
+
+## 4. Technical Implementation (SSR & Performance)
+
+### A. Rendering
+- **Server-Side Rendering (SSR):** Strongly recommended for Naver. If using React/Vue, ensure critical HTML is present in the initial source code (view-source).
+- **Pre-rendering:** If SSR is impossible, implement Static Site Generation (SSG).
+
+### B. Core Web Vitals (Google Priority)
+- **LCP (Loading):** Optimize images (WebP), defer non-critical JS.
+- **CLS (Stability):** Explicitly set `width` and `height` for all media elements.
+
+---
+
+## 5. Structured Data (JSON-LD)
+Implementation of Schema.org is mandatory for Rich Snippets (Google) and Entity Understanding (Naver).
+
+### Code Snippet Template (Product/Article)
+```html
+<script type="application/ld+json">
+{
+  "@context": "[https://schema.org](https://schema.org)",
+  "@type": "Article", // or Product
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "[https://example.com/article/seo-guide](https://example.com/article/seo-guide)"
+  },
+  "headline": "SEO Guide for Naver and Google",
+  "image": [
+    "[https://example.com/images/seo-1x1.jpg](https://example.com/images/seo-1x1.jpg)",
+    "[https://example.com/images/seo-16x9.jpg](https://example.com/images/seo-16x9.jpg)"
+  ],
+  "datePublished": "2024-01-01T08:00:00+09:00",
+  "dateModified": "2024-01-02T09:20:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "Author Name",
+    "url": "[https://example.com/author/profile](https://example.com/author/profile)"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Brand Name",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "[https://example.com/logo.png](https://example.com/logo.png)"
+    }
+  }
+}
+</script>
